@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Punto 5</title>
+    <style>
+        body { background-color: #1b262c; color: #bbe1fa; font-family: 'Segoe UI', sans-serif; padding: 40px; text-align: center; }
+        .container { max-width: 800px; margin: auto; }
+        .card { 
+            background: #0f4c75; 
+            border-radius: 15px; 
+            padding: 40px; 
+            margin-top: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid #3282b8;
+        }
+        h1 { color: #f1c40f; text-transform: uppercase; margin-bottom: 30px; font-size: 2.5em; }
+        
+        .label { color: #e94560; font-weight: bold; font-size: 1.2em; display: block; margin-bottom: 10px; }
+        .value { font-size: 2em; margin-bottom: 25px; color: white; font-weight: 300; }
+        
+        .score-display {
+            font-size: 5em;
+            margin: 15px 0;
+            color: #39d353;
+            font-weight: bold;
+            display: block;
+        }
+        
+        .explanation {
+            background: rgba(27, 38, 44, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: left;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85em;
+            color: #58a6ff;
+            border-left: 4px solid #f1c40f;
+            margin-top: 30px;
+        }
+        
+        .btn-nav {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 12px 30px;
+            background-color: #3282b8;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-nav:hover { background-color: #bbe1fa; color: #1b262c; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>PUNTO 5</h1>
+
+        <div class="card">
+            <div class="value" th:text="${leyenda.nombre}">Mordex</div>
+
+            <span class="score-display" th:text="${total}">36</span>
+            <p style="letter-spacing: 5px; color: #bbe1fa; margin-bottom: 0;">KOS TOTALES</p>
+
+        </div>
+
+        <div style="margin-top: 20px;">
+            <a href="/Vista4" class="btn-nav">← Ir a Vista 4</a>
+            <a href="/Vista1" class="btn-nav" style="margin-left: 20px; background-color: #1b262c; border: 1px solid #3282b8;">Inicio</a>
+        </div>
+    </div>
+
+</body>
+</html>

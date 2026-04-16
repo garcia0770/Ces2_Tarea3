@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Punto 3</title>
+    <style>
+        body { background-color: #1b262c; color: #bbe1fa; font-family: 'Segoe UI', sans-serif; padding: 40px; text-align: center; }
+        .container { max-width: 900px; margin: auto; }
+        .filter-container {
+            background: #0f4c75;
+            border: 2px solid #3282b8;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+        .badge {
+            background: #e94560;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            margin: 10px;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            border: 1px solid #ff2e63;
+        }
+        h1 { color: #f1c40f; text-transform: uppercase; }
+        code { background: #1b262c; padding: 4px; border-radius: 4px; color: #39d353; }
+        .nav-links { margin-top: 30px; }
+        .btn { color: #3282b8; text-decoration: none; font-weight: bold; padding: 10px; border: 1px solid #3282b8; border-radius: 5px; }
+        .btn:hover { background: #3282b8; color: white; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1 th:text="${titulo}">Punto 3</h1>
+        <p>Resultado de filtrar todos los clanes usando Streams (Solo región <strong>BRAZIL</strong>):</p>
+
+        <div class="filter-container">
+            <div th:each="info : ${nombresBrazileros}" class="badge">
+                <span th:text="${info}">Nombre - Región</span>
+            </div>
+
+            <div th:if="${#lists.isEmpty(nombresBrazileros)}" style="color: #e94560;">
+                <p>No se encontraron leyendas en la región seleccionada.</p>
+            </div>
+        </div>
+
+        <div class="nav-links">
+            <a href="/Vista2" class="btn">Volver al Punto 2</a>
+            <a href="/Vista4" class="btn" style="margin-left: 15px;">Ir al Punto 4 </a>
+        </div>
+    </div>
+
+</body>
+</html>

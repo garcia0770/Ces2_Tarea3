@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Punto 4</title>
+    <style>
+        body { background-color: #1b262c; color: #bbe1fa; font-family: 'Segoe UI', sans-serif; padding: 40px; text-align: center; }
+        .container { max-width: 800px; margin: auto; }
+        .card { 
+            background: #0f4c75; 
+            border-radius: 15px; 
+            padding: 40px; 
+            margin-top: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            border: 1px solid #3282b8;
+        }
+        h1 { color: #f1c40f; text-transform: uppercase; margin-bottom: 30px; font-size: 2.5em; }
+        
+        .label { color: #e94560; font-weight: bold; font-size: 1.2em; display: block; margin-bottom: 10px; }
+        .value { font-size: 2em; margin-bottom: 25px; color: white; font-weight: 300; }
+        .result-box {
+            background: rgba(27, 38, 44, 0.6);
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px dashed #f1c40f;
+            display: inline-block;
+        }
+        .btn-nav {
+            display: inline-block;
+            margin-top: 40px;
+            padding: 12px 30px;
+            background-color: #3282b8;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .btn-nav:hover { background-color: #bbe1fa; color: #1b262c; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>PUNTO 4</h1>
+
+        <div class="card">
+            <span class="label">Jugador evaluado:</span>
+            <div class="value" th:text="${nombreJugador}">Mordex</div>
+
+            <div class="result-box">
+                <span style="color: #bbe1fa; display: block; margin-bottom: 10px;">
+                    Total sumado con Interfaz <code>Function</code>:
+                </span>
+                <h2 style="color: #39d353; margin: 0; font-size: 3em;" th:text="${totalSumado}">37</h2>
+            </div>
+        </div>
+
+        <div style="margin-top: 20px;">
+            <a href="/Vista3" class="btn-nav">Ir a Vista 3</a>
+            <a href="/Vista5" class="btn-nav" style="margin-left: 20px;">Ir a Vista 5</a>
+        </div>
+    </div>
+
+</body>
+</html>

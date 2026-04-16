@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title> Punto 1</title>
+    <style>
+        body { background-color: #0d1117; color: #c9d1d9; font-family: 'Segoe UI', sans-serif; padding: 40px; }
+        .grid-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .coach-card { 
+            background: #161b22; border: 2px solid #308bf2; 
+            padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        .coach-header { color: #58a6ff; border-bottom: 1px solid #30363d; margin-bottom: 15px; }
+        .player-list { list-style: none; padding: 0; }
+        .player-item { 
+            background: #21262d; margin: 5px 0; padding: 8px; 
+            border-radius: 6px; border-left: 4px solid #238636;
+        }
+        .region-tag { font-size: 0.8em; color: #8b949e; float: right; }
+    </style>
+</head>
+<body>
+    <h1 style="text-align: center; color: #f0f6fc;" th:text="${titulo}"></h1>
+    
+    <div class="grid-container">
+        <div th:each="coach : ${listaCoaches}" class="coach-card">
+            <div class="coach-header">
+                <h2 th:text="'Coach: ' + ${coach.nombre}"></h2>
+                <small th:text="'Sede: ' + ${coach.region}"></small>
+            </div>
+            
+            <ul class="player-list">
+                <li th:each="leyenda : ${coach.miembrosClan}" class="player-item">
+                    <span th:text="${leyenda.nombre}"></span>
+                    <span class="region-tag" th:text="${leyenda.region}"></span>
+                    <br>
+                    <small style="color: #d29922;" th:text="'KOs: ' + ${leyenda.kos}"></small>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div style="text-align: center; margin-top: 30px;">
+        <a href="/Vista2" style="color: #58a6ff; text-decoration: none;">Ir al Punto 2</a>
+    </div>
+</body>
+</html>
